@@ -1,4 +1,6 @@
 package com.khyzhniak.currencyapp.di
+
+import com.khyzhniak.currencyapp.BuildConfig
 import com.khyzhniak.currencyapp.data.remote.ApiService
 import com.squareup.moshi.Moshi
 import dagger.Module
@@ -10,18 +12,17 @@ import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import javax.inject.Singleton
 
-
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideMoshi() : Moshi = Moshi.Builder().build()
+    fun provideMoshi(): Moshi = Moshi.Builder().build()
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(): OkHttpClient{
+    fun provideOkHttpClient(): OkHttpClient {
         return OkHttpClient.Builder().build()
     }
 
@@ -30,9 +31,9 @@ object NetworkModule {
     fun provideRetrofit(
         okHttpClient: OkHttpClient,
         moshi: Moshi
-    ): Retrofit  {
+    ): Retrofit {
         return Retrofit.Builder()
-            .baseUrl("https://api.frankfurter.dev/")
+            .baseUrl(BuildConfig.CURRENCY_URL)
             .client(okHttpClient)
             .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()
@@ -42,9 +43,7 @@ object NetworkModule {
     @Singleton
     fun provideApiService(
         retrofit: Retrofit
-    ) : ApiService
-    {
+    ): ApiService {
         return retrofit.create(ApiService::class.java)
     }
-
 }

@@ -35,10 +35,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "CURRENCY_URL", "\"https://frankfurter.dev/\"")
+            buildConfigField("String", "CURRENCY_URL", "\"https://api.frankfurter.dev/\"")
         }
         debug {
-            buildConfigField("String", "CURRENCY_URL", "\"https://frankfurter.dev/\"")
+            buildConfigField("String", "CURRENCY_URL", "\"https://api.frankfurter.dev/\"")
         }
     }
 
@@ -66,6 +66,11 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.material3)
     testImplementation(libs.junit)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.mockk)
+    testImplementation(libs.mockwebserver)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
